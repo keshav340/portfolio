@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Keshav Sharma- Python Developer</title>
+    <meta name="description" content="Keshav Sharma – Senior Python Developer & Full‑Stack Engineer. Portfolio, skills, and projects." />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0a0a0a;
+            --fg: #ffffff;
+            --muted: #aaa;
+            --accent1: #00ff88;
+            --accent2: #00d4ff;
+            --glass: rgba(255,255,255,0.05);
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px; height: 20px; border: 2px solid var(--accent1);
+            border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999;
+            transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
+            mix-blend-mode: difference;
+        }
+        .cursor.cursor--large { width: 40px; height: 40px; }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed; inset: 0; z-index: -2;
+            background: linear-gradient(45deg, #0a0a0a, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+        /* Particles */
+        .particles { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+        .particle { position: absolute; width: 2px; height: 2px; background: rgba(0,255,136,0.35); border-radius: 50%; animation: float 20s linear infinite; }
+        @keyframes float { 0%,100%{ transform: translateY(0) translateX(0); opacity: 0 } 10%{opacity:1} 90%{opacity:1} 100%{ transform: translateY(-100vh) translateX(100px); opacity:0 } }
+
+        /* Nav */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 16px 28px; display: flex; gap: 16px; align-items: center; justify-content: space-between;
+            z-index: 1000; background: rgba(10,10,10,0.7); backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0,255,136,0.12);
+        }
+        .logo { font-size: 24px; font-weight: 800; background: linear-gradient(45deg, var(--accent1), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .nav-links { display: flex; gap: 28px; align-items: center; }
+        .nav-links a { color: var(--fg); text-decoration: none; font-weight: 600; position: relative; transition: 0.3s; opacity: 0.9; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 2px; background: linear-gradient(45deg, var(--accent1), var(--accent2)); transition: 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-toggle { display: none; cursor: pointer; border: 1px solid rgba(0,255,136,0.35); border-radius: 10px; padding: 8px 10px; }
+        .nav-toggle span { display: block; width: 22px; height: 2px; background: #e7e7e7; margin: 5px 0; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 100px 24px 48px; }
+
+        /* Hero */
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: space-between; gap: 40px; position: relative; }
+        .hero-content { flex: 1; animation: slideInLeft 0.9s ease-out both; }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-80px) } to { opacity: 1; transform: translateX(0) } }
+        .hero-title { font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 800; line-height: 1.08; margin-bottom: 12px;
+            background: linear-gradient(45deg, #fff, var(--accent1), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .glitch { position: relative; animation: glitchAnimation 5s infinite; }
+        @keyframes glitchAnimation { 0%,90%,100%{transform:translate(0)} 92%{transform:translate(-2px,2px)} 94%{transform:translate(2px,-2px)} 96%{transform:translate(-2px,-2px)} 98%{transform:translate(2px,2px)} }
+        .hero-subtitle { font-size: clamp(1.2rem, 2.5vw, 1.8rem); color: var(--accent1); margin-bottom: 14px; font-weight: 600; }
+        .hero-description { font-size: 1.05rem; color: var(--muted); margin-bottom: 28px; line-height: 1.8; }
+        .stats { display: flex; gap: 28px; margin: 24px 0 28px; flex-wrap: wrap; }
+        .stat-item { text-align: center; min-width: 110px; }
+        .stat-number { font-size: 2.2rem; font-weight: 800; background: linear-gradient(45deg, var(--accent1), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .stat-label { color: #888; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.6px; }
+        .cta-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn { padding: 14px 28px; border: none; border-radius: 999px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.3s; text-decoration: none; display: inline-block; }
+        .btn-primary { background: linear-gradient(45deg, var(--accent1), var(--accent2)); color: #0a0a0a; position: relative; overflow: hidden; }
+        .btn-primary::before { content: ''; position: absolute; inset: 0; left: -120%; background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent); transition: 0.5s; }
+        .btn-primary:hover::before { left: 120%; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(0,255,136,0.28); }
+        .btn-secondary { background: transparent; color: var(--accent1); border: 2px solid var(--accent1); }
+        .btn-secondary:hover { background: var(--accent1); color: #0a0a0a; transform: translateY(-3px); }
+
+        .hero-visual { flex: 1; position: relative; animation: floatVisual 6s ease-in-out infinite; }
+        @keyframes floatVisual { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-18px) } }
+        .code-window { background: var(--glass); backdrop-filter: blur(20px); border: 1px solid rgba(0,255,136,0.2); border-radius: 20px; padding: 20px; position: relative; overflow: hidden; }
+        .code-window::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 40px; background: rgba(0,255,136,0.08); border-bottom: 1px solid rgba(0,255,136,0.2); }
+        .code-dots { position: absolute; top: 12px; left: 12px; display: flex; gap: 8px; z-index: 1; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot:nth-child(1){background:#ff5f56} .dot:nth-child(2){background:#ffbd2e} .dot:nth-child(3){background:#27c93f}
+        .code-content { margin-top: 40px; font-family: 'Courier New', monospace; font-size: 0.92rem; color: var(--accent1); line-height: 1.8; }
+        .code-line { opacity: 0; animation: typewriter 0.5s forwards; }
+        .code-line:nth-child(1){animation-delay: .5s} .code-line:nth-child(2){animation-delay: 1s} .code-line:nth-child(3){animation-delay: 1.5s} .code-line:nth-child(4){animation-delay: 2s} .code-line:nth-child(5){animation-delay: 2.5s}
+        @keyframes typewriter { to { opacity: 1 } }
+
+        /* Sections */
+        .section { padding: 90px 0; position: relative; }
+        .section-title { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; margin-bottom: 34px; text-align: center; background: linear-gradient(45deg, #fff, var(--accent1)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        /* Skills */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-top: 28px; }
+        .skill-card { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(0,255,136,0.1); border-radius: 20px; padding: 28px 24px; transition: 0.35s; position: relative; overflow: hidden; }
+        .skill-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(0,255,136,0.1) 0%, transparent 70%); opacity: 0; transition: 0.35s; }
+        .skill-card:hover::before { opacity: 1; animation: rotate 4s linear infinite; }
+        @keyframes rotate { to { transform: rotate(360deg) } }
+        .skill-card:hover { transform: translateY(-8px); border-color: rgba(0,255,136,0.45); box-shadow: 0 12px 50px rgba(0,255,136,0.18); }
+        .skill-icon { font-size: 2.2rem; margin-bottom: 10px; display: block; }
+        .skill-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--accent1); }
+        .skill-list { color: var(--muted); line-height: 1.7; font-size: 0.95rem; }
+
+        /* Projects */
+        .projects-grid { display: grid; gap: 26px; margin-top: 26px; }
+        .project-card { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(0,255,136,0.1); border-radius: 26px; padding: 34px; transition: 0.35s; position: relative; overflow: hidden; }
+        .project-card::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(0,255,136,0.1), transparent); transition: 0.5s; }
+        .project-card:hover::after { left: 100%; }
+        .project-card:hover { border-color: rgba(0,255,136,0.45); transform: translateY(-4px); box-shadow: 0 20px 70px rgba(0,255,136,0.14); }
+        .project-header { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+        .project-title { font-size: 1.8rem; font-weight: 800; background: linear-gradient(45deg, #fff, var(--accent1)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .project-role { background: linear-gradient(45deg, var(--accent1), var(--accent2)); color: #0a0a0a; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+        .tech-stack { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .tech-badge { background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.3); color: var(--accent1); padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; transition: 0.25s; }
+        .tech-badge:hover { background: rgba(0,255,136,0.2); transform: translateY(-2px); }
+        .project-description { color: #bbb; line-height: 1.8; list-style: none; }
+        .project-description li { margin-bottom: 10px; padding-left: 22px; position: relative; }
+        .project-description li::before { content: '▹'; position: absolute; left: 0; color: var(--accent1); font-size: 1.2em; }
+
+        /* Contact */
+        .contact-wrap { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+        .contact-card, .contact-form { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(0,255,136,0.12); border-radius: 20px; padding: 24px; }
+        .contact-list { list-style: none; color: var(--muted); }
+        .contact-list li { margin: 10px 0; }
+        .contact-list a { color: var(--accent2); text-decoration: none; }
+        .contact-form form { display: grid; gap: 12px; }
+        .input { width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(0,255,136,0.18); border-radius: 12px; color: var(--fg); font: inherit; }
+        .input::placeholder { color: #858585; }
+        .input:focus { outline: none; border-color: rgba(0,255,136,0.5); box-shadow: 0 0 0 3px rgba(0,255,136,0.15); }
+
+        /* Footer */
+        footer { text-align: center; padding: 60px 20px; background: rgba(0,0,0,0.5); border-top: 1px solid rgba(0,255,136,0.1); }
+        .footer-content { max-width: 820px; margin: 0 auto; }
+        .footer-title { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; margin-bottom: 14px; background: linear-gradient(45deg, #fff, var(--accent1)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .footer-text { color: #888; font-size: 1.05rem; margin-bottom: 18px; }
+        .social-links { display: flex; justify-content: center; gap: 16px; margin: 18px 0; flex-wrap: wrap; }
+        .social-link { width: 48px; height: 48px; border-radius: 50%; background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.3); display: flex; align-items: center; justify-content: center; color: var(--accent1); font-size: 1.2rem; transition: 0.3s; text-decoration: none; }
+        .social-link:hover { background: var(--accent1); color: #0a0a0a; transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,255,136,0.28); }
+        .copyright { color: #666; font-size: 0.9rem; margin-top: 18px; }
+
+        /* Responsive */
+        @media (max-width: 1024px) { .contact-wrap { grid-template-columns: 1fr; } }
+        @media (max-width: 968px) {
+            .hero { flex-direction: column; text-align: center; }
+            .stats, .cta-buttons { justify-content: center; }
+            .nav-links { display: none; }
+            .nav-toggle { display: block; }
+            .section-title { font-size: 2.2rem; }
+            .project-header { flex-direction: column; gap: 10px; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="animated-bg" aria-hidden="true"></div>
+    <div class="particles" id="particles" aria-hidden="true"></div>
+
+    <nav aria-label="Primary">
+        <div class="logo" aria-label="Logo">KS</div>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="nav-menu" role="navigation">
+            <a href="#home" class="active">Home</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Hero -->
+        <section id="home" class="hero" aria-label="Hero">
+            <div class="hero-content">
+                <h1 class="hero-title glitch">Keshav<br />Sharma</h1>
+                <p class="hero-subtitle">Senior Python Developer & Full-Stack Engineer</p>
+                <p class="hero-description">
+                    Crafting innovative solutions with 6+ years of expertise in Python, Django,
+                    AWS, and modern web technologies. Passionate about building scalable systems
+                    that make a difference.
+                </p>
+                <div class="stats" aria-label="Career statistics">
+                    <div class="stat-item"><div class="stat-number">6+</div><div class="stat-label">Years</div></div>
+                    <div class="stat-item"><div class="stat-number">50+</div><div class="stat-label">Projects</div></div>
+                    <div class="stat-item"><div class="stat-number">15+</div><div class="stat-label">Technologies</div></div>
+                </div>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="code-window" aria-label="Code preview">
+                    <div class="code-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <div class="code-content" aria-hidden="true">
+                        <div class="code-line">class Developer:</div>
+                        <div class="code-line">    def __init__(self):</div>
+                        <div class="code-line">        self.name = "Keshav"</div>
+                        <div class="code-line">        self.role = "Senior Dev"</div>
+                        <div class="code-line">        self.skills = ["Python", "AWS"]</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="section" aria-label="Technical Arsenal">
+            <h2 class="section-title">Technical Arsenal</h2>
+            <div class="skills-grid">
+                <div class="skill-card"><span class="skill-icon">💻</span><h3 class="skill-title">Programming</h3><p class="skill-list">Python, CSS, Bootstrap, OpenCV</p></div>
+                <div class="skill-card"><span class="skill-icon">🛠️</span><h3 class="skill-title">Frameworks</h3><p class="skill-list">Django REST, FastAPI, Flask, Spring Boot, SpaCy, NLTK, PyTest</p></div>
+                <div class="skill-card"><span class="skill-icon">💾</span><h3 class="skill-title">Databases</h3><p class="skill-list">PostgreSQL, MySQL, MongoDB, DynamoDB, SQLite</p></div>
+                <div class="skill-card"><span class="skill-icon">☁️</span><h3 class="skill-title">Cloud & DevOps</h3><p class="skill-list">AWS, Azure, GCP, Docker, Kubernetes, EKS, Heroku</p></div>
+                <div class="skill-card"><span class="skill-icon">🔄</span><h3 class="skill-title">CI/CD</h3><p class="skill-list">GitLab CI/CD, Jenkins, GitHub Actions</p></div>
+                <div class="skill-card"><span class="skill-icon">🤖</span><h3 class="skill-title">AI & ML</h3><p class="skill-list">OpenAI GPT-3, Hugging Face, Cohere.ai, SageMaker</p></div>
+                <div class="skill-card"><span class="skill-icon">🔧</span><h3 class="skill-title">Middleware</h3><p class="skill-list">Redis, Celery, SendGrid, ChargeBee</p></div>
+                <div class="skill-card"><span class="skill-icon">📝</span><h3 class="skill-title">Version Control</h3><p class="skill-list">Git, GitLab, GitHub, BitBucket</p></div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="section" aria-label="Featured Projects">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Bluejestic</h3>
+                        <span class="project-role">Sr. Python Developer</span>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Next.js</span><span class="tech-badge">Python</span><span class="tech-badge">Elasticsearch</span>
+                        <span class="tech-badge">Redis</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">GraphQL</span><span class="tech-badge">GCP</span>
+                    </div>
+                    <ul class="project-description">
+                        <li>Pioneered integration of e-commerce and social media platforms using advanced AI technologies.</li>
+                        <li>Architected scalable microservices infrastructure handling 100K+ daily active users.</li>
+                        <li>Developed comprehensive seller platform with real-time analytics and insights.</li>
+                        <li>Implemented GraphQL API for efficient data fetching and improved performance.</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Drabble AI</h3>
+                        <span class="project-role">Sr. Backend Developer</span>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-badge">AWS</span><span class="tech-badge">Python</span><span class="tech-badge">Flutter</span>
+                        <span class="tech-badge">Chalice</span><span class="tech-badge">SageMaker</span><span class="tech-badge">Lambda</span><span class="tech-badge">DynamoDB</span>
+                    </div>
+                    <ul class="project-description">
+                        <li>Built AI-powered mobile app for generating story-driven avatars using Stable Diffusion.</li>
+                        <li>Implemented serverless architecture with AWS Lambda, reducing operational costs by 60%.</li>
+                        <li>Developed custom LoRA fine-tuning pipeline for personalized avatar generation.</li>
+                        <li>Integrated AWS SageMaker for scalable ML training and deployment.</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">HR Management System</h3>
+                        <span class="project-role">Backend Developer</span>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Golang</span><span class="tech-badge">AWS</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">Git</span>
+                    </div>
+                    <ul class="project-description">
+                        <li>Architected enterprise HR platform using Golang for optimal performance.</li>
+                        <li>Integrated GitHub API for seamless project tracking and repository management.</li>
+                        <li>Implemented real-time collaboration features with WebSocket connections.</li>
+                        <li>Deployed on AWS with auto-scaling to handle 1,000+ concurrent users.</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">TAPP</h3>
+                        <span class="project-role">Senior Backend Developer</span>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Django REST</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">GCP</span><span class="tech-badge">NFC</span>
+                    </div>
+                    <ul class="project-description">
+                        <li>Led development of digital profile platform from concept to production.</li>
+                        <li>Integrated Instagram, Facebook, and X (Twitter) for unified profiles.</li>
+                        <li>Implemented NFC technology for contactless profile sharing.</li>
+                        <li>Built sophisticated MLM system with multi-tier reward distribution.</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Deltra Trading Bot</h3>
+                        <span class="project-role">Backend Developer</span>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Flask</span><span class="tech-badge">Binance API</span><span class="tech-badge">AWS</span>
+                        <span class="tech-badge">PostgreSQL</span><span class="tech-badge">Redis</span>
+                    </div>
+                    <ul class="project-description">
+                        <li>Developed automated cryptocurrency trading bot with 5+ proven strategies.</li>
+                        <li>Implemented robust backtesting engine for strategy validation.</li>
+                        <li>Integrated real-time market data processing with sub-second latency.</li>
+                        <li>Built risk management with dynamic position sizing and portfolio rules.</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">SheWork</h3>
+                        <span class="project-role">Backend Developer</span>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Django</span><span class="tech-badge">Python</span><span class="tech-badge">PostgreSQL</span>
+                    </div>
+                    <ul class="project-description">
+                        <li>Created marketplace platform connecting top talent with clients across domains.</li>
+                        <li>Built advanced matching algorithm (skills, rate, availability) to improve placement speed.</li>
+                        <li>Integrated secure payments with escrow, dispute resolution, and payout scheduling.</li>
+                        <li>Implemented ratings & reviews, milestone tracking, invoices, and analytics dashboards.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section" aria-label="Contact">
+            <h2 class="section-title">Let’s Build Something Great</h2>
+            <div class="contact-wrap">
+                <div class="contact-card">
+                    <h3 class="skill-title">Contact Info</h3>
+                    <ul class="contact-list" aria-label="Contact list">
+                        <li>📧 Email: <a href="mailto:keshav.sharma154201@gmail.com">keshav.sharma154201@gmail.com</a></li>
+                        <li>📱 Phone: <a href="tel:+916359764180">+91 63597 64180</a></li>
+                        <li>📍 Location: Mumbai, India</li>
+               
+                        <li>💻 GitHub: <a href="#" rel="noopener">github.com/keshav340</a></li>
+                    </ul>
+                </div>
+                <div class="contact-form">
+                    <h3 class="skill-title">Quick Message</h3>
+                    <form id="contactForm" aria-label="Contact form">
+                        <input class="input" type="text" name="name" placeholder="Your name" required />
+                        <input class="input" type="email" name="email" placeholder="Your email" required />
+                        <textarea class="input" name="message" rows="4" placeholder="Tell me about your project" required></textarea>
+                        <button class="btn btn-primary" type="submit">Send Message</button>
+                        <p id="formMsg" class="footer-text" role="status" aria-live="polite" style="display:none;margin:8px 0 0"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <h3 class="footer-title">Open to Senior Python & Backend Roles</h3>
+            <p class="footer-text">Have an idea or a role that needs ownership and velocity? Let’s talk.</p>
+            
+            <div class="copyright">© <span id="year"></span> Keshav Sharma. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        // Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile nav
+        const toggle = document.querySelector('.nav-toggle');
+        const menu = document.getElementById('nav-menu');
+        toggle?.addEventListener('click', () => {
+            const visible = getComputedStyle(menu).display !== 'none';
+            menu.style.display = visible ? 'none' : 'flex';
+            toggle.setAttribute('aria-expanded', String(!visible));
+        });
+
+        // Fancy cursor
+        const cursor = document.querySelector('.cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.transform = `translate(${e.clientX - cursor.offsetWidth/2}px, ${e.clientY - cursor.offsetHeight/2}px)`;
+        });
+        document.querySelectorAll('a, button, .skill-card, .project-card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('cursor--large'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('cursor--large'));
+        });
+
+        // Particles
+        (function makeParticles(){
+            const container = document.getElementById('particles');
+            const count = Math.min(160, Math.floor(window.innerWidth / 8));
+            for (let i=0;i<count;i++){
+                const p = document.createElement('span');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.top = Math.random() * 100 + 'vh';
+                p.style.animationDelay = (Math.random() * 20) + 's';
+                p.style.opacity = (0.2 + Math.random() * 0.8).toFixed(2);
+                container.appendChild(p);
+            }
+        })();
+
+        // Active section link on scroll
+        const links = Array.from(document.querySelectorAll('.nav-links a'));
+        const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+        const setActive = () => {
+            let idx = sections.findIndex(sec => sec.getBoundingClientRect().top - 120 > 0) - 1;
+            if (idx < 0) idx = sections.length - 1;
+            links.forEach(a => a.classList.remove('active'));
+            if (links[idx]) links[idx].classList.add('active');
+        };
+        document.addEventListener('scroll', () => { requestAnimationFrame(setActive); });
+        setActive();
+
+        // Contact form (demo only)
+        const form = document.getElementById('contactForm');
+        form?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('formMsg');
+            msg.textContent = 'Thanks! Your message has been queued. (Demo only)';
+            msg.style.display = 'block';
+            form.reset();
+        });
+    </script>
+</body>
+</html>
